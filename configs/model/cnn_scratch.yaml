@@ -1,0 +1,4 @@
+name: cnn_scratch
+pretrained: false
+batch_size: 16
+learning_rate: 0.001

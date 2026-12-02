@@ -1,0 +1,36 @@
+{
+  "source_url": "https://www.kaggle.com/datasets/nikhilgurav21/nail-disease-detection-dataset",
+  "kaggle_version": 1,
+  "image_count": 3835,
+  "source_count": 1337,
+  "image_size_counts": {
+    "416x416": 3835
+  },
+  "images_by_source_split_and_class": {
+    "train/Acral_Lentiginous_Melanoma": 735,
+    "train/Healthy_Nail": 323,
+    "train/Onychogryphosis": 677,
+    "train/blue_finger": 603,
+    "train/clubbing": 767,
+    "train/pitting": 639,
+    "validation/Acral_Lentiginous_Melanoma": 18,
+    "validation/Healthy_Nail": 20,
+    "validation/Onychogryphosis": 12,
+    "validation/blue_finger": 9,
+    "validation/clubbing": 16,
+    "validation/pitting": 16
+  },
+  "sources_by_class": {
+    "Acral_Lentiginous_Melanoma": 251,
+    "Healthy_Nail": 172,
+    "Onychogryphosis": 230,
+    "blue_finger": 204,
+    "clubbing": 261,
+    "pitting": 219
+  },
+  "sources_in_multiple_original_splits": 21,
+  "exact_duplicate_hashes_across_sources": 0,
+  "close_phash_pairs_across_sources_distance_at_most_4": 0,
+  "close_phash_pair_examples": [],
+  "patient_identifiers_available": false
+}

@@ -1,0 +1,4 @@
+name: efficientnet_b0
+pretrained: true
+batch_size: 16
+learning_rate: 0.0001

@@ -1,0 +1,41 @@
+defaults:
+  - model: resnet18
+  - _self_
+
+experiment: nail-nir
+trial: baseline
+source_revision: unversioned
+
+data:
+  root: data/raw
+  split: data/splits/split.csv
+
+preprocessing:
+  image_size: 224
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  augmentation:
+    enabled: true
+    horizontal_flip_probability: 0.5
+    rotation_degrees: 10
+    brightness: 0.1
+    contrast: 0.1
+
+train:
+  seed: 42
+  epochs: 30
+  patience: 5
+  weight_decay: 0.0001
+  num_workers: 0
+  amp: true
+  max_train_batches: 0
+  max_validation_batches: 0
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: artifacts/neural/${trial}/${model.name}/seed_${train.seed}/${now:%Y%m%d_%H%M%S}
+  sweep:
+    dir: artifacts/neural/sweeps/${now:%Y%m%d_%H%M%S}
+    subdir: ${hydra.job.num}_${model.name}_seed_${train.seed}
