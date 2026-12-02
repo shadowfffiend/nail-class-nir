@@ -237,7 +237,6 @@ def main(cfg: DictConfig) -> None:
             y_true = [LABELS[index] for index in true_indexes]
             y_pred = np.asarray([LABELS[index] for index in predicted_indexes])
             metrics = measure(y_true, y_pred)
-            scheduler.step(metrics["macro_f1"])
             record = {
                 "epoch": epoch,
                 "train_loss": train_loss,
@@ -252,6 +251,7 @@ def main(cfg: DictConfig) -> None:
                 step=epoch,
             )
             print(json.dumps(record, ensure_ascii=False), flush=True)
+            scheduler.step(metrics["macro_f1"])
             if metrics["macro_f1"] > best_f1:
                 best_f1 = metrics["macro_f1"]
                 best_epoch = epoch

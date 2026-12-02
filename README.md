@@ -83,3 +83,13 @@ uv run --extra gpu --no-dev python -m nail_nir.train model=resnet18 train.seed=4
 Аналогично выбираются `model=cnn_scratch`, `model=efficientnet_b0` и `model=swin_t`. Параметры меняются через Hydra, например `model.learning_rate=0.0003 model.batch_size=8`; каждый набор параметров даёт отдельный запуск MLflow. Сначала сравниваются модели и небольшое число настроек на одном `seed`, затем выбранные конфигурации повторяются с другими `seed`. Если Swin-T не помещается в видеопамять, уменьшите batch через `model.batch_size=4` и зафиксируйте изменение в отчёте.
 
 Hydra сохраняет checkpoint, историю и сводку в `artifacts/neural/`. MLflow использует локальную базу `artifacts/mlflow.db` и каталог артефактов `mlruns/`; оба исключены из Git. Повторная оценка сохранённой модели запускается модулем `nail_nir.evaluate` с аргументом `--checkpoint`. По умолчанию он работает с validation. `--partition test` применяем только после окончательного выбора всех конфигураций.
+
+## Очередь подбора learning rate на Windows
+
+`scripts/queue_lr_search.py` последовательно запускает ResNet18 и EfficientNet-B0 с `learning_rate=3e-5` и `3e-4`, при `seed=42` и включённой аугментации. Значение `1e-4` уже проверяется исходными конфигурациями моделей. Перед обучением очередь проверяет данные и CUDA; при ошибке останавливается и записывает причину в `artifacts/lr_search/`. Текущий ход виден в `queue-status.json`, отдельные логи — в `<model>_lr_<rate>.log`. Для проверки плана без обучения:
+
+```bash
+python scripts/queue_lr_search.py --source-revision <полный-hash-коммита> --dry-run
+```
+
+На ПК очередь запускается через Планировщик заданий Windows, чтобы обучение и логи не зависели от активного SSH-сеанса.
