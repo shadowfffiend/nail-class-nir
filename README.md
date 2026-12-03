@@ -64,7 +64,7 @@ uv run --extra cpu python -m nail_nir.eda
 uv run --extra cpu python -m nail_nir.baseline train
 ```
 
-Команда обучает `DummyClassifier` и SVM на признаках HOG/LBP/HSV, сохраняет модели, предсказания и метрики validation в `artifacts/baseline/`. Test оставлен для итоговой оценки после фиксации всех моделей. Тогда выполняется `python -m nail_nir.baseline final-test` в том же окружении.
+Команда обучает `DummyClassifier` и SVM на признаках HOG/LBP/HSV, сохраняет модели, предсказания и метрики validation в `artifacts/baseline/`. Для итоговой оценки после фиксации моделей выполнена команда `python -m nail_nir.baseline final-test` в том же окружении; результаты приведены в [отчёте](reports/final_test.md).
 
 ## Нейросетевые модели
 
@@ -80,9 +80,9 @@ uv run --extra cpu python -m nail_nir.train model=cnn_scratch train.epochs=1 tra
 uv run --extra gpu --no-dev python -m nail_nir.train model=resnet18 train.seed=42
 ```
 
-Аналогично выбираются `model=cnn_scratch`, `model=efficientnet_b0` и `model=swin_t`. Параметры меняются через Hydra, например `model.learning_rate=0.0003 model.batch_size=8`; каждый набор параметров даёт отдельный запуск MLflow. Сначала сравниваются модели и небольшое число настроек на одном `seed`, затем выбранные конфигурации повторяются с другими `seed`. Если Swin-T не помещается в видеопамять, уменьшите batch через `model.batch_size=4` и зафиксируйте изменение в отчёте.
+Аналогично выбираются `model=cnn_scratch`, `model=efficientnet_b0` и `model=swin_t`. Параметры меняются через Hydra, например `model.learning_rate=0.0003 model.batch_size=8`; каждый набор параметров даёт отдельный запуск MLflow. В текущем исследовании модели и небольшое число настроек сравнивались на одном `seed=42`; дополнительные seed по решению пользователя не запускались. Если Swin-T не помещается в видеопамять, уменьшите batch через `model.batch_size=4` и зафиксируйте изменение в отчёте.
 
-Hydra сохраняет checkpoint, историю и сводку в `artifacts/neural/`. MLflow использует локальную базу `artifacts/mlflow.db` и каталог артефактов `mlruns/`; оба исключены из Git. Повторная оценка сохранённой модели запускается модулем `nail_nir.evaluate` с аргументом `--checkpoint`. По умолчанию он работает с validation. `--partition test` применяем только после окончательного выбора всех конфигураций.
+Hydra сохраняет checkpoint, историю и сводку в `artifacts/neural/`. MLflow использует локальную базу `artifacts/mlflow.db` и каталог артефактов `mlruns/`; оба исключены из Git. Повторная оценка сохранённой модели запускается модулем `nail_nir.evaluate` с аргументом `--checkpoint`. По умолчанию он работает с validation. Итоговый `test` выполнен после [фиксации конфигураций](reports/final_selection.md); результаты и ограничения приведены в [отчёте](reports/final_test.md). Дополнительные опыты регуляризации после первого test описаны [отдельно](reports/regularization_study.md). Параметр `train.label_smoothing` применяется только к функции потерь при обучении; validation loss считается без сглаживания для сопоставимости запусков.
 
 ## Очередь подбора learning rate на Windows
 
