@@ -154,9 +154,13 @@ def main(cfg: DictConfig) -> None:
         num_workers=int(cfg.train.num_workers),
         pin_memory=device.type == "cuda",
     )
+    label_smoothing = float(cfg.train.label_smoothing)
+    if not 0.0 <= label_smoothing < 1.0:
+        raise ValueError("train.label_smoothing должен быть в диапазоне [0, 1)")
     model = build_model(str(cfg.model.name), len(LABELS), bool(cfg.model.pretrained))
     model.to(device)
-    criterion = nn.CrossEntropyLoss()
+    train_criterion = nn.CrossEntropyLoss(label_smoothing=label_smoothing)
+    validation_criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.AdamW(
         model.parameters(),
         lr=float(cfg.model.learning_rate),
@@ -194,6 +198,7 @@ def main(cfg: DictConfig) -> None:
                 "batch_size": int(cfg.model.batch_size),
                 "learning_rate": float(cfg.model.learning_rate),
                 "weight_decay": float(cfg.train.weight_decay),
+                "label_smoothing": label_smoothing,
                 "split_sha256": split_hash,
                 "images_manifest_sha256": images_manifest_hash,
                 "uv_lock_sha256": lock_hash,
@@ -217,7 +222,7 @@ def main(cfg: DictConfig) -> None:
             train_loss, _, _ = run_epoch(
                 model,
                 train_loader,
-                criterion,
+                train_criterion,
                 device,
                 optimizer,
                 scaler,
@@ -227,7 +232,7 @@ def main(cfg: DictConfig) -> None:
             validation_loss, true_indexes, predicted_indexes = run_epoch(
                 model,
                 validation_loader,
-                criterion,
+                validation_criterion,
                 device,
                 None,
                 None,
@@ -266,6 +271,7 @@ def main(cfg: DictConfig) -> None:
                     "epoch": epoch,
                     "split_sha256": split_hash,
                     "source_revision": str(cfg.source_revision),
+                    "label_smoothing": label_smoothing,
                     "state_dict": model.state_dict(),
                 }
                 torch.save(checkpoint, output_dir / "best.pt")
@@ -285,6 +291,7 @@ def main(cfg: DictConfig) -> None:
             "source_revision": str(cfg.source_revision),
             "model": str(cfg.model.name),
             "seed": int(cfg.train.seed),
+            "label_smoothing": label_smoothing,
             "device": str(device),
             "smoke": smoke,
             "best_epoch": best_epoch,
