@@ -30,4 +30,4 @@ WD — `weight_decay`, LS — `label_smoothing`. Увеличение WD улу�
 
 Разница в несколько снимков при единственном seed и повторном использовании test не доказывает превосходство новой конфигурации. Первый, заранее зафиксированный [итоговый test](final_test.md) сохраняется как основной результат; эта таблица показывает чувствительность моделей к регуляризации. Для независимого подтверждения нового победителя потребовались бы новые данные или иной протокол оценки.
 
-Подробные `summary.json`, `history.json`, `best.pt`, `evaluation_test/metrics.json` и предсказания лежат в `artifacts/windows_export_2026-12-03/artifacts/regularization_study/<trial>/` на Ubuntu и в `C:\Users\stani\PycharmProjects\nail-class-nir\artifacts\regularization_study\<trial>\` на Windows. Логи и общий статус — там же в `queue-status.json`.
+Подробные `summary.json`, `history.json`, `best.pt`, `evaluation_test/metrics.json` и предсказания лежат в локальных артефактах: `artifacts/regularization_study/<trial>/` на Windows и `artifacts/windows_export_2026-12-03/artifacts/regularization_study/<trial>/` в выгрузке на Ubuntu. В каталоге очереди находится общий статус `queue-status.json`.

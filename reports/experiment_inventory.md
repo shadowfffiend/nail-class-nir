@@ -1,5 +1,7 @@
 # Эксперименты и артефакты для отчёта
 
+Ниже приведён исторический перечень первых 13 нейросетевых обучений. С тремя [уточняющими опытами](followup_training_results.md) всего выполнено **16 полных обучений**. Итоговые validation и test приведены в [сводке для отчёта](results/README.md).
+
 ## Статус
 
 Обучение закончено. В первом этапе проведены 9 полноценных нейросетевых запусков: CNN scratch, по одному исходному запуску EfficientNet-B0 и Swin-T, два варианта ResNet18 с/без дополнительной аугментации и по два дополнительных значения learning rate для ResNet18 и EfficientNet-B0. Все четыре запуска очереди LR завершились с кодом 0. Отдельно обучены Dummy и HOG/LBP/HSV + SVM. После [фиксации выбранных вариантов](final_selection.md) выполнена [итоговая оценка на test](final_test.md). Затем проведены ещё четыре [исследовательских опыта регуляризации](regularization_study.md). Всего 13 полных нейросетевых запусков; новых обучений для текущего отчёта не требуется.
@@ -57,8 +59,8 @@ WD — `weight_decay`, LS — `label_smoothing`. Указан **начальны
 Для просмотра копии MLflow на Ubuntu из корня проекта:
 
 ```bash
-.venv/bin/mlflow server \
-  --backend-store-uri "sqlite:////home/stanislav/MIREA/NIR/nail-class-nir/artifacts/windows_export_2026-12-03/mlflow_ubuntu_regularization.db" \
+uv run --frozen --extra cpu mlflow server \
+  --backend-store-uri "sqlite:///artifacts/windows_export_2026-12-03/mlflow_ubuntu_regularization.db" \
   --host 127.0.0.1 --port 5051
 ```
 

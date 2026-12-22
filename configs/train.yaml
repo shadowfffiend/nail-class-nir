@@ -5,6 +5,7 @@ defaults:
 experiment: nail-nir
 trial: baseline
 source_revision: unversioned
+source_revision_kind: declared_git_revision
 
 data:
   root: data/raw
@@ -23,6 +24,7 @@ preprocessing:
 
 train:
   seed: 42
+  sampling: images
   epochs: 30
   patience: 5
   weight_decay: 0.0001

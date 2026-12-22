@@ -1,6 +1,6 @@
 # Итоговая оценка на test
 
-Модели и checkpoints были [зафиксированы до test](final_selection.md) по результатам validation. Все оценки выполнены на Windows-ПК из `C:\Users\stani\PycharmProjects\nail-class-nir` на одном split (`SHA-256 d395f9f5a857b5a406e841eb9126834e1d4ab1158552e5c0e7ff594d07326a79`). Размер test — 201 исходный снимок; дополнительных seed не запускали.
+Модели и checkpoints были [зафиксированы до test](final_selection.md) по результатам validation. Все оценки выполнены на Windows на одном split (`SHA-256 d395f9f5a857b5a406e841eb9126834e1d4ab1158552e5c0e7ff594d07326a79`). Размер test — 201 исходный снимок. Дополнительные seed не использовались.
 
 | Модель | Validation macro-F1 | Test macro-F1 | Test accuracy | Верно из 201 |
 | --- | ---: | ---: | ---: | ---: |

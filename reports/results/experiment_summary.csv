@@ -1,0 +1,20 @@
+id,model,trial,selected_by_validation,initial_learning_rate,batch_size,weight_decay,label_smoothing,augmentation,image_size,sampling,epoch_limit,best_epoch,validation_macro_f1,test_macro_f1,test_correct,test_count
+N01,CNN с нуля,architecture_baseline,True,0.001,16,0.0001,0.0,True,224,images,30,28,0.684804812026806,0.6833102518278446,135,201
+N02,EfficientNet-B0,architecture_baseline,False,0.0001,16,0.0001,0.0,True,224,images,30,9,0.9514787356929529,0.952781036131446,191,201
+N03,Swin-T,architecture_baseline,False,0.0001,8,0.0001,0.0,True,224,images,30,5,0.9466782476200702,0.9434166092713504,189,201
+N04,EfficientNet-B0,efficientnet_b0_lr_3e_4,True,0.0003,16,0.0001,0.0,True,224,images,30,15,0.9720086464967258,0.9527089379127426,191,201
+N05,EfficientNet-B0,efficientnet_b0_lr_3e_5,False,3e-05,16,0.0001,0.0,True,224,images,30,7,0.932965160614069,0.9531013431013432,191,201
+N06,ResNet18,resnet18_aug_off,False,0.0001,16,0.0001,0.0,False,224,images,30,14,0.9322942219527208,0.9280471089962031,186,201
+N07,ResNet18,resnet18_aug_on,True,0.0001,16,0.0001,0.0,True,224,images,30,15,0.9565338164251207,0.9425893836105104,189,201
+N08,ResNet18,resnet18_lr_3e_4,False,0.0003,16,0.0001,0.0,True,224,images,30,10,0.9535310339361559,0.9246629353186729,185,201
+N09,ResNet18,resnet18_lr_3e_5,False,3e-05,16,0.0001,0.0,True,224,images,30,5,0.9138903295577109,0.9479159035409036,190,201
+N10,EfficientNet-B0,posttest_efficientnet_b0_ls_005,False,0.0003,16,0.0001,0.05,True,224,images,30,6,0.9482481744145029,0.9242727812512688,185,201
+N11,EfficientNet-B0,posttest_efficientnet_b0_wd_1e_2,False,0.0003,16,0.01,0.0,True,224,images,30,15,0.9618606205801806,0.9672903672903673,194,201
+N12,Swin-T,posttest_swin_t_ls_005,False,0.0001,8,0.0001,0.05,True,224,images,30,3,0.941541300567717,0.9284011225472493,186,201
+N13,Swin-T,posttest_swin_t_wd_1e_2,True,0.0001,8,0.01,0.0,True,224,images,30,14,0.9560947929877499,0.9663032777786876,194,201
+N14,CNN с нуля,cnn_scratch_epochs60,False,0.001,16,0.0001,0.0,True,224,images,60,28,0.684804812026806,0.6833102518278446,135,201
+N15,EfficientNet-B0,efficientnet_b0_image320,False,0.0003,16,0.0001,0.0,True,320,images,30,6,0.9567411209998068,0.9564030282780283,192,201
+N16,EfficientNet-B0,efficientnet_b0_sources,False,0.0003,16,0.0001,0.0,True,224,sources,30,7,0.9703768970959602,0.9616849285078414,193,201
+dummy,DummyClassifier,,False,,,,,,,,,,0.05532503457814661,0.05416666666666667,39,201
+hog_lbp_hsv_svm,"SVM (C=1, gamma=scale)",,False,,,,,,,,,,0.504124224778154,0.42658938245316985,91,201
+svm_tuned,"SVM (C=10, gamma=scale)",,False,,,,,,,,,,0.6472120922983401,0.5806966847738116,115,201
