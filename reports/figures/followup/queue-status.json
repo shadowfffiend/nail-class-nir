@@ -1,0 +1,85 @@
+{
+  "source_revision": "54ed3989f565efc49ca68717bfc6214653748284",
+  "source_revision_kind": "snapshot_base",
+  "source_code_sha256": "ab8b8ec7db5b35564cd42e4c00c46881752e2575b49eff59e10a627eed849ae2",
+  "split_sha256": "d395f9f5a857b5a406e841eb9126834e1d4ab1158552e5c0e7ff594d07326a79",
+  "phase": "post_test_validation_only",
+  "state": "complete",
+  "created_at": "2026-12-09T10:44:36.167969+00:00",
+  "runs": [
+    {
+      "parameters": {
+        "trial": "cnn_scratch_epochs60",
+        "model": "cnn_scratch",
+        "learning_rate": 0.001,
+        "epochs": 60,
+        "image_size": 224,
+        "sampling": "images"
+      },
+      "state": "complete",
+      "attempts": [
+        {
+          "output_dir": "neural/cnn_scratch_epochs60/attempt_001",
+          "state": "complete",
+          "started_at": "2026-12-09T10:44:42.881496+00:00",
+          "finished_at": "2026-12-09T10:50:53.635725+00:00"
+        }
+      ],
+      "output_dir": "neural/cnn_scratch_epochs60/attempt_001",
+      "best_epoch": 28,
+      "validation_macro_f1": 0.684804812026806,
+      "validation_accuracy": 0.6716417910447762
+    },
+    {
+      "parameters": {
+        "trial": "efficientnet_b0_image320",
+        "model": "efficientnet_b0",
+        "learning_rate": 0.0003,
+        "epochs": 30,
+        "image_size": 320,
+        "sampling": "images"
+      },
+      "state": "complete",
+      "attempts": [
+        {
+          "output_dir": "neural/efficientnet_b0_image320/attempt_001",
+          "state": "complete",
+          "started_at": "2026-12-09T10:50:53.639316+00:00",
+          "finished_at": "2026-12-09T10:54:57.083400+00:00"
+        }
+      ],
+      "output_dir": "neural/efficientnet_b0_image320/attempt_001",
+      "best_epoch": 6,
+      "validation_macro_f1": 0.9567411209998068,
+      "validation_accuracy": 0.9552238805970149
+    },
+    {
+      "parameters": {
+        "trial": "efficientnet_b0_sources",
+        "model": "efficientnet_b0",
+        "learning_rate": 0.0003,
+        "epochs": 30,
+        "image_size": 224,
+        "sampling": "sources"
+      },
+      "state": "complete",
+      "attempts": [
+        {
+          "output_dir": "neural/efficientnet_b0_sources/attempt_001",
+          "state": "complete",
+          "started_at": "2026-12-09T10:54:57.087370+00:00",
+          "finished_at": "2026-12-09T10:58:23.538106+00:00"
+        }
+      ],
+      "output_dir": "neural/efficientnet_b0_sources/attempt_001",
+      "best_epoch": 7,
+      "validation_macro_f1": 0.9703768970959602,
+      "validation_accuracy": 0.9701492537313433
+    }
+  ],
+  "source_archive": "source-ab8b8ec7db5b35564cd42e4c00c46881752e2575b49eff59e10a627eed849ae2.zip",
+  "started_at": "2026-12-09T10:44:36.178836+00:00",
+  "preflight": "complete",
+  "preflight_log": "preflight/attempt_001/preflight.log",
+  "finished_at": "2026-12-09T10:58:23.539165+00:00"
+}

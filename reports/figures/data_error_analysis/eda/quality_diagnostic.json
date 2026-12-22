@@ -1,0 +1,51 @@
+{
+  "labels": [
+    "other",
+    "Healthy_Nail"
+  ],
+  "features": [
+    "brightness",
+    "black_edge_fraction",
+    "hf_sigma",
+    "laplacian_variance"
+  ],
+  "max_depth": 1,
+  "class_weight": "balanced",
+  "seed": 42,
+  "root_split": {
+    "feature": "laplacian_variance",
+    "threshold": 1576.484359741211,
+    "left_predicts_healthy": false,
+    "right_predicts_healthy": true
+  },
+  "evaluation": {
+    "train": {
+      "source_count": 935,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          815,
+          0
+        ],
+        [
+          0,
+          120
+        ]
+      ]
+    },
+    "validation": {
+      "source_count": 201,
+      "balanced_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          175,
+          0
+        ],
+        [
+          0,
+          26
+        ]
+      ]
+    }
+  }
+}

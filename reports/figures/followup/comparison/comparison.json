@@ -1,0 +1,658 @@
+{
+  "validation_sources": 201,
+  "split_sha256": "d395f9f5a857b5a406e841eb9126834e1d4ab1158552e5c0e7ff594d07326a79",
+  "images_manifest_sha256": "14077730237033a96e49ffec135f67a39b54e4d479c9bae614d960a14d3a532d",
+  "source_revision": "54ed3989f565efc49ca68717bfc6214653748284",
+  "source": {
+    "code_sha256": "ab8b8ec7db5b35564cd42e4c00c46881752e2575b49eff59e10a627eed849ae2",
+    "archive_sha256": "3fd1fd13f05eb1557e6246e36f88729ddf83557ed6190f6fd03dcd8251e59286",
+    "file": "source-ab8b8ec7db5b35564cd42e4c00c46881752e2575b49eff59e10a627eed849ae2.zip"
+  },
+  "queue_status_sha256": "59d069d40eafd5d1654d213df97386e115e4fcd74f99013a7a0996caa2ec73b2",
+  "windows_checkpoint_hashes_verified": true,
+  "bootstrap": {
+    "seed": 42,
+    "repeats": 10000,
+    "conditioned_on_selected_checkpoints": true,
+    "class_stratified_paired_sources": true
+  },
+  "comparisons": {
+    "cnn_scratch_epochs60": {
+      "control": {
+        "trial": "architecture_baseline",
+        "directory": "artifacts/windows_export_2026-12-03/artifacts/neural/architecture_baseline/cnn_scratch/seed_42/20261202_182740",
+        "model": "cnn_scratch",
+        "initial_learning_rate": 0.001,
+        "batch_size": 16,
+        "image_size": 224,
+        "sampling": "images",
+        "epoch_limit": 30,
+        "epochs_run": 30,
+        "best_epoch": 28,
+        "duration_seconds": 285.2632212999997,
+        "seconds_per_completed_epoch": 9.508774043333323,
+        "parameter_count": 390918,
+        "source_revision": "9bff29f792d4266c0bf0c21ae5408483e634bc95",
+        "source_code_sha256": null,
+        "metrics": {
+          "sample_count": 201,
+          "accuracy": 0.6716417910447762,
+          "macro_f1": 0.684804812026806,
+          "macro_recall": 0.682947232947233,
+          "per_class_recall": {
+            "Acral_Lentiginous_Melanoma": 0.5405405405405406,
+            "Healthy_Nail": 1.0,
+            "Onychogryphosis": 0.6571428571428571,
+            "blue_finger": 0.5333333333333333,
+            "clubbing": 0.7,
+            "pitting": 0.6666666666666666
+          },
+          "labels": [
+            "Acral_Lentiginous_Melanoma",
+            "Healthy_Nail",
+            "Onychogryphosis",
+            "blue_finger",
+            "clubbing",
+            "pitting"
+          ],
+          "confusion_matrix": [
+            [
+              20,
+              0,
+              2,
+              5,
+              9,
+              1
+            ],
+            [
+              0,
+              26,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              23,
+              1,
+              4,
+              6
+            ],
+            [
+              7,
+              0,
+              2,
+              16,
+              4,
+              1
+            ],
+            [
+              4,
+              0,
+              4,
+              3,
+              28,
+              1
+            ],
+            [
+              4,
+              0,
+              5,
+              0,
+              2,
+              22
+            ]
+          ]
+        },
+        "sha256": {
+          "best.pt": "ba69e3ba4d6a4b0c81a62565fc11e1a49e47f3fb30f1b83e7562b0ed1461a42d",
+          "summary.json": "a2c30b2e075909fe9a9199691c3ffec83e9185cca5642631dc1bf9ae5672642b",
+          "history.json": "e81a131412a06336eacb87b42f0cc2c4a574726e8b82ab9a8548fe9ca7a72ea6",
+          "validation_predictions.csv": "be69f2a5ec7459af69752d5742d6fd44666942d9206f6a7137a71d0ac6d943c9",
+          ".hydra/config.yaml": "37c96d7314505571188eaf7318764d37a69eb34b818b9ffcf32879505f7787c2"
+        }
+      },
+      "followup": {
+        "trial": "cnn_scratch_epochs60",
+        "directory": "artifacts/followup_2026-12-09/neural/cnn_scratch_epochs60/attempt_001",
+        "model": "cnn_scratch",
+        "initial_learning_rate": 0.001,
+        "batch_size": 16,
+        "image_size": 224,
+        "sampling": "images",
+        "epoch_limit": 60,
+        "epochs_run": 33,
+        "best_epoch": 28,
+        "duration_seconds": 359.1694001999995,
+        "seconds_per_completed_epoch": 10.883921218181802,
+        "parameter_count": 390918,
+        "source_revision": "54ed3989f565efc49ca68717bfc6214653748284",
+        "source_code_sha256": "ab8b8ec7db5b35564cd42e4c00c46881752e2575b49eff59e10a627eed849ae2",
+        "metrics": {
+          "sample_count": 201,
+          "accuracy": 0.6716417910447762,
+          "macro_f1": 0.684804812026806,
+          "macro_recall": 0.682947232947233,
+          "per_class_recall": {
+            "Acral_Lentiginous_Melanoma": 0.5405405405405406,
+            "Healthy_Nail": 1.0,
+            "Onychogryphosis": 0.6571428571428571,
+            "blue_finger": 0.5333333333333333,
+            "clubbing": 0.7,
+            "pitting": 0.6666666666666666
+          },
+          "labels": [
+            "Acral_Lentiginous_Melanoma",
+            "Healthy_Nail",
+            "Onychogryphosis",
+            "blue_finger",
+            "clubbing",
+            "pitting"
+          ],
+          "confusion_matrix": [
+            [
+              20,
+              0,
+              2,
+              5,
+              9,
+              1
+            ],
+            [
+              0,
+              26,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              23,
+              1,
+              4,
+              6
+            ],
+            [
+              7,
+              0,
+              2,
+              16,
+              4,
+              1
+            ],
+            [
+              4,
+              0,
+              4,
+              3,
+              28,
+              1
+            ],
+            [
+              4,
+              0,
+              5,
+              0,
+              2,
+              22
+            ]
+          ]
+        },
+        "sha256": {
+          "best.pt": "171f17fc79b210d8a13e551570cb26fc3dfb9fe97029e27cb5c37b22c94ddd12",
+          "summary.json": "111808e0f27ff6bd16d2a43240e9511bd844ef16b3d003d321bd6fca692ecdf8",
+          "history.json": "5ad19bee864f7b2b43c3380c1f2d21953fc9eaad0acf9ce7adf2d074d58db507",
+          "validation_predictions.csv": "be69f2a5ec7459af69752d5742d6fd44666942d9206f6a7137a71d0ac6d943c9",
+          ".hydra/config.yaml": "75b71ef17fda71c7499582fe0958b1e6b7b94a2e7f0918666d0b35d78086d4ef"
+        }
+      },
+      "delta_macro_f1": 0.0,
+      "delta_macro_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "delta_accuracy": 0.0,
+      "corrected": 0,
+      "regressions": 0
+    },
+    "efficientnet_b0_image320": {
+      "control": {
+        "trial": "efficientnet_b0_lr_3e_4",
+        "directory": "artifacts/windows_export_2026-12-03/artifacts/neural/efficientnet_b0_lr_3e_4/efficientnet_b0/seed_42/20261202_190147",
+        "model": "efficientnet_b0",
+        "initial_learning_rate": 0.0003,
+        "batch_size": 16,
+        "image_size": 224,
+        "sampling": "images",
+        "epoch_limit": 30,
+        "epochs_run": 20,
+        "best_epoch": 15,
+        "duration_seconds": 312.69016679999913,
+        "seconds_per_completed_epoch": 15.634508339999957,
+        "parameter_count": 4015234,
+        "source_revision": "d34396c9607fccd2446c9f5d25b51ad9e64541d7",
+        "source_code_sha256": null,
+        "metrics": {
+          "sample_count": 201,
+          "accuracy": 0.9701492537313433,
+          "macro_f1": 0.9720086464967258,
+          "macro_recall": 0.9710317460317461,
+          "per_class_recall": {
+            "Acral_Lentiginous_Melanoma": 1.0,
+            "Healthy_Nail": 1.0,
+            "Onychogryphosis": 0.9428571428571428,
+            "blue_finger": 0.9333333333333333,
+            "clubbing": 0.95,
+            "pitting": 1.0
+          },
+          "labels": [
+            "Acral_Lentiginous_Melanoma",
+            "Healthy_Nail",
+            "Onychogryphosis",
+            "blue_finger",
+            "clubbing",
+            "pitting"
+          ],
+          "confusion_matrix": [
+            [
+              37,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              26,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              33,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              28,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              38,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              33
+            ]
+          ]
+        },
+        "sha256": {
+          "best.pt": "0deed35fc77b79281d2afccf4fcff4930f8ea2a6e5c5b5f02245354aaad4d6b3",
+          "summary.json": "3304827076b8662e53c3ea89fe416590c8cf53373a736b144db4cc37702b108f",
+          "history.json": "0abc05aebc0a9e9770de7a313e46122c576a65f3775cd7d7fecdbca41d14c619",
+          "validation_predictions.csv": "52735ecb00f8794d9e302c7a2a48d0184a9eae3e7cdfc3a1be66b57156fd861e",
+          ".hydra/config.yaml": "7240fdc8d20d61e8c634ae34e1702ac7ed642b607431f8920224bb4075982380"
+        }
+      },
+      "followup": {
+        "trial": "efficientnet_b0_image320",
+        "directory": "artifacts/followup_2026-12-09/neural/efficientnet_b0_image320/attempt_001",
+        "model": "efficientnet_b0",
+        "initial_learning_rate": 0.0003,
+        "batch_size": 16,
+        "image_size": 320,
+        "sampling": "images",
+        "epoch_limit": 30,
+        "epochs_run": 11,
+        "best_epoch": 6,
+        "duration_seconds": 233.8348593999999,
+        "seconds_per_completed_epoch": 21.257714490909084,
+        "parameter_count": 4015234,
+        "source_revision": "54ed3989f565efc49ca68717bfc6214653748284",
+        "source_code_sha256": "ab8b8ec7db5b35564cd42e4c00c46881752e2575b49eff59e10a627eed849ae2",
+        "metrics": {
+          "sample_count": 201,
+          "accuracy": 0.9552238805970149,
+          "macro_f1": 0.9567411209998068,
+          "macro_recall": 0.9551587301587302,
+          "per_class_recall": {
+            "Acral_Lentiginous_Melanoma": 1.0,
+            "Healthy_Nail": 1.0,
+            "Onychogryphosis": 0.9142857142857143,
+            "blue_finger": 0.8666666666666667,
+            "clubbing": 0.95,
+            "pitting": 1.0
+          },
+          "labels": [
+            "Acral_Lentiginous_Melanoma",
+            "Healthy_Nail",
+            "Onychogryphosis",
+            "blue_finger",
+            "clubbing",
+            "pitting"
+          ],
+          "confusion_matrix": [
+            [
+              37,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              26,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              32,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              26,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              38,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              33
+            ]
+          ]
+        },
+        "sha256": {
+          "best.pt": "ff9dc8fb3f92a890fe154726e4648bb8ce4341b4680e41b6931572b800f365d2",
+          "summary.json": "0032977b2e3c60fe931032352f43b379a2bb1e0102995bc38eb7e40a981c826e",
+          "history.json": "6a1a082df6dc1ff544e805964e75bbca36ed2a305223e3804a4be173bfd1c847",
+          "validation_predictions.csv": "dd0f61a210b865bb85268f04d583cf7613e095bd3249177bb42650c383da9a00",
+          ".hydra/config.yaml": "4b167b6840d5dee457b78a8f3b5880c59958961afaf40c2ecfca3cc93f319771"
+        }
+      },
+      "delta_macro_f1": -0.01526752549691901,
+      "delta_macro_f1_ci95": [
+        -0.044754011281512185,
+        0.014098122483258937
+      ],
+      "delta_accuracy": -0.014925373134328401,
+      "corrected": 3,
+      "regressions": 6
+    },
+    "efficientnet_b0_sources": {
+      "control": {
+        "trial": "efficientnet_b0_lr_3e_4",
+        "directory": "artifacts/windows_export_2026-12-03/artifacts/neural/efficientnet_b0_lr_3e_4/efficientnet_b0/seed_42/20261202_190147",
+        "model": "efficientnet_b0",
+        "initial_learning_rate": 0.0003,
+        "batch_size": 16,
+        "image_size": 224,
+        "sampling": "images",
+        "epoch_limit": 30,
+        "epochs_run": 20,
+        "best_epoch": 15,
+        "duration_seconds": 312.69016679999913,
+        "seconds_per_completed_epoch": 15.634508339999957,
+        "parameter_count": 4015234,
+        "source_revision": "d34396c9607fccd2446c9f5d25b51ad9e64541d7",
+        "source_code_sha256": null,
+        "metrics": {
+          "sample_count": 201,
+          "accuracy": 0.9701492537313433,
+          "macro_f1": 0.9720086464967258,
+          "macro_recall": 0.9710317460317461,
+          "per_class_recall": {
+            "Acral_Lentiginous_Melanoma": 1.0,
+            "Healthy_Nail": 1.0,
+            "Onychogryphosis": 0.9428571428571428,
+            "blue_finger": 0.9333333333333333,
+            "clubbing": 0.95,
+            "pitting": 1.0
+          },
+          "labels": [
+            "Acral_Lentiginous_Melanoma",
+            "Healthy_Nail",
+            "Onychogryphosis",
+            "blue_finger",
+            "clubbing",
+            "pitting"
+          ],
+          "confusion_matrix": [
+            [
+              37,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              26,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              33,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              28,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              38,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              33
+            ]
+          ]
+        },
+        "sha256": {
+          "best.pt": "0deed35fc77b79281d2afccf4fcff4930f8ea2a6e5c5b5f02245354aaad4d6b3",
+          "summary.json": "3304827076b8662e53c3ea89fe416590c8cf53373a736b144db4cc37702b108f",
+          "history.json": "0abc05aebc0a9e9770de7a313e46122c576a65f3775cd7d7fecdbca41d14c619",
+          "validation_predictions.csv": "52735ecb00f8794d9e302c7a2a48d0184a9eae3e7cdfc3a1be66b57156fd861e",
+          ".hydra/config.yaml": "7240fdc8d20d61e8c634ae34e1702ac7ed642b607431f8920224bb4075982380"
+        }
+      },
+      "followup": {
+        "trial": "efficientnet_b0_sources",
+        "directory": "artifacts/followup_2026-12-09/neural/efficientnet_b0_sources/attempt_001",
+        "model": "efficientnet_b0",
+        "initial_learning_rate": 0.0003,
+        "batch_size": 16,
+        "image_size": 224,
+        "sampling": "sources",
+        "epoch_limit": 30,
+        "epochs_run": 12,
+        "best_epoch": 7,
+        "duration_seconds": 196.93346790000032,
+        "seconds_per_completed_epoch": 16.411122325000026,
+        "parameter_count": 4015234,
+        "source_revision": "54ed3989f565efc49ca68717bfc6214653748284",
+        "source_code_sha256": "ab8b8ec7db5b35564cd42e4c00c46881752e2575b49eff59e10a627eed849ae2",
+        "metrics": {
+          "sample_count": 201,
+          "accuracy": 0.9701492537313433,
+          "macro_f1": 0.9703768970959602,
+          "macro_recall": 0.9708333333333333,
+          "per_class_recall": {
+            "Acral_Lentiginous_Melanoma": 1.0,
+            "Healthy_Nail": 1.0,
+            "Onychogryphosis": 1.0,
+            "blue_finger": 0.9,
+            "clubbing": 0.925,
+            "pitting": 1.0
+          },
+          "labels": [
+            "Acral_Lentiginous_Melanoma",
+            "Healthy_Nail",
+            "Onychogryphosis",
+            "blue_finger",
+            "clubbing",
+            "pitting"
+          ],
+          "confusion_matrix": [
+            [
+              37,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              26,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              35,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              27,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              37,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              33
+            ]
+          ]
+        },
+        "sha256": {
+          "best.pt": "ff1ce19172e2af0cadf0f75b8caa401fddd2cbe596a90f8d757a0d19d2df4224",
+          "summary.json": "72904eef822ec7696a81760315a3c5179af73cae7ac7afa698582326f001b83c",
+          "history.json": "1179c7f096fba5e7c2c2b3c735313f08f4f53558aed5e4e196d34ee3ae8d9200",
+          "validation_predictions.csv": "93750ba9ab2e6385c23199098107bcbddf47467528a7258f5e87521c111503cf",
+          ".hydra/config.yaml": "fdc7a6fcd98b768e324db3191f210db55f9cace72e2892e945c1e9dc52266b5e"
+        }
+      },
+      "delta_macro_f1": -0.001631749400765603,
+      "delta_macro_f1_ci95": [
+        -0.025626893726304917,
+        0.022440181404825222
+      ],
+      "delta_accuracy": 0.0,
+      "corrected": 3,
+      "regressions": 3
+    }
+  },
+  "cnn_first_30": {
+    "compared_epochs": 30,
+    "absolute_tolerance": 1e-12,
+    "metrics": {
+      "train_loss": {
+        "matching_epochs": 30,
+        "first_different_epoch": null,
+        "max_absolute_difference": 0.0
+      },
+      "validation_loss": {
+        "matching_epochs": 30,
+        "first_different_epoch": null,
+        "max_absolute_difference": 0.0
+      },
+      "validation_macro_f1": {
+        "matching_epochs": 30,
+        "first_different_epoch": null,
+        "max_absolute_difference": 0.0
+      },
+      "validation_accuracy": {
+        "matching_epochs": 30,
+        "first_different_epoch": null,
+        "max_absolute_difference": 0.0
+      },
+      "learning_rate": {
+        "matching_epochs": 30,
+        "first_different_epoch": null,
+        "max_absolute_difference": 0.0
+      }
+    }
+  }
+}

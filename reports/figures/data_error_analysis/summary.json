@@ -1,0 +1,205 @@
+{
+  "seed": 42,
+  "bootstrap_repeats": 10000,
+  "bootstrap_unit": "source_id, stratified by observed true label",
+  "interval_percentiles": [
+    2.5,
+    97.5
+  ],
+  "split_sha256": "d395f9f5a857b5a406e841eb9126834e1d4ab1158552e5c0e7ff594d07326a79",
+  "images_manifest_sha256": "14077730237033a96e49ffec135f67a39b54e4d479c9bae614d960a14d3a532d",
+  "prediction_files": [
+    {
+      "model": "architecture_baseline/cnn_scratch",
+      "partition": "validation",
+      "path": "artifacts/neural/architecture_baseline/cnn_scratch/seed_42/20261202_182740/validation_predictions.csv",
+      "sha256": "be69f2a5ec7459af69752d5742d6fd44666942d9206f6a7137a71d0ac6d943c9"
+    },
+    {
+      "model": "architecture_baseline/cnn_scratch",
+      "partition": "test",
+      "path": "artifacts/neural/architecture_baseline/cnn_scratch/seed_42/20261202_182740/evaluation_test/predictions.csv",
+      "sha256": "6397604cc1372f01f714383a6b73547a30fb83a530e52340bc154cd7b3b5f6f2"
+    },
+    {
+      "model": "architecture_baseline/efficientnet_b0",
+      "partition": "validation",
+      "path": "artifacts/neural/architecture_baseline/efficientnet_b0/seed_42/20261202_183356/validation_predictions.csv",
+      "sha256": "21e4baa37fc3b9789ab600a8386a830a0c664fb155821c4e285461c9b716475f"
+    },
+    {
+      "model": "architecture_baseline/swin_t",
+      "partition": "validation",
+      "path": "artifacts/neural/architecture_baseline/swin_t/seed_42/20261202_183837/validation_predictions.csv",
+      "sha256": "c0372680e1b6242a50d0501abb77b5d4a44fa42865f2d3f97f2369102f4c5228"
+    },
+    {
+      "model": "architecture_baseline/swin_t",
+      "partition": "test",
+      "path": "artifacts/neural/architecture_baseline/swin_t/seed_42/20261202_183837/evaluation_test/predictions.csv",
+      "sha256": "bc687830af099e0a178ffda9648c5337f45040f7982ed2062cbb51ee0fc10ba8"
+    },
+    {
+      "model": "efficientnet_b0_lr_3e_4",
+      "partition": "validation",
+      "path": "artifacts/neural/efficientnet_b0_lr_3e_4/efficientnet_b0/seed_42/20261202_190147/validation_predictions.csv",
+      "sha256": "52735ecb00f8794d9e302c7a2a48d0184a9eae3e7cdfc3a1be66b57156fd861e"
+    },
+    {
+      "model": "efficientnet_b0_lr_3e_4",
+      "partition": "test",
+      "path": "artifacts/neural/efficientnet_b0_lr_3e_4/efficientnet_b0/seed_42/20261202_190147/evaluation_test/predictions.csv",
+      "sha256": "095f07dbfc35421ff845241cf0df30b4d18309a6c305fd9ad58ff1bfb0eec0f9"
+    },
+    {
+      "model": "efficientnet_b0_lr_3e_5",
+      "partition": "validation",
+      "path": "artifacts/neural/efficientnet_b0_lr_3e_5/efficientnet_b0/seed_42/20261202_185822/validation_predictions.csv",
+      "sha256": "cec27bd671e3a8bf143c9bcef316e7e652e96c1690b2400a2b36046f6c42490d"
+    },
+    {
+      "model": "resnet18_aug_off",
+      "partition": "validation",
+      "path": "artifacts/neural/resnet18_aug_off/resnet18/seed_42/20261202_182058/validation_predictions.csv",
+      "sha256": "7b89a50750bddc115aed9e1d55a2b56fd610f96c570492859a293fa76e8fe955"
+    },
+    {
+      "model": "resnet18_aug_on",
+      "partition": "validation",
+      "path": "artifacts/neural/resnet18_aug_on/resnet18/seed_42/20261202_182353/validation_predictions.csv",
+      "sha256": "cc2c9e8c542f4dfe74a9ca3cbc790c1ea62f771248df9da3a0aefd49fc8fd0da"
+    },
+    {
+      "model": "resnet18_aug_on",
+      "partition": "test",
+      "path": "artifacts/neural/resnet18_aug_on/resnet18/seed_42/20261202_182353/evaluation_test/predictions.csv",
+      "sha256": "f2c815febd0be64a075408af1c54b0d41933891dd0613e7368c19e274f2289fc"
+    },
+    {
+      "model": "resnet18_lr_3e_4",
+      "partition": "validation",
+      "path": "artifacts/neural/resnet18_lr_3e_4/resnet18/seed_42/20261202_185521/validation_predictions.csv",
+      "sha256": "0be30c07350ad86f0c94dcef7f4e9e291700ef963e083e2e7104825d6560a715"
+    },
+    {
+      "model": "resnet18_lr_3e_5",
+      "partition": "validation",
+      "path": "artifacts/neural/resnet18_lr_3e_5/resnet18/seed_42/20261202_185316/validation_predictions.csv",
+      "sha256": "a4919c1bc5b9cd0aa54ffb4480ceb9578240933c6e7da8860520f351813c0009"
+    },
+    {
+      "model": "posttest_efficientnet_b0_ls_005",
+      "partition": "validation",
+      "path": "artifacts/regularization_study/posttest_efficientnet_b0_ls_005/validation_predictions.csv",
+      "sha256": "c379a8c4b78f7aa6d8d994e30522038e971864950eec0ef32eef0480dc45ff5d"
+    },
+    {
+      "model": "posttest_efficientnet_b0_ls_005",
+      "partition": "test",
+      "path": "artifacts/regularization_study/posttest_efficientnet_b0_ls_005/evaluation_test/predictions.csv",
+      "sha256": "21f94e7219857fabc46ff9a66d7c0188d09eb3cf31fe2dafd72378a06b6d0559"
+    },
+    {
+      "model": "posttest_efficientnet_b0_wd_1e_2",
+      "partition": "validation",
+      "path": "artifacts/regularization_study/posttest_efficientnet_b0_wd_1e_2/validation_predictions.csv",
+      "sha256": "ce2afd83ab7460fb676c7c704922d9c0215424bf9821a96f91443354f26e40f3"
+    },
+    {
+      "model": "posttest_efficientnet_b0_wd_1e_2",
+      "partition": "test",
+      "path": "artifacts/regularization_study/posttest_efficientnet_b0_wd_1e_2/evaluation_test/predictions.csv",
+      "sha256": "f8bf545b0934f0165636fdd63925f8260bff2709d0c9d96ee016dab010df5839"
+    },
+    {
+      "model": "posttest_swin_t_ls_005",
+      "partition": "validation",
+      "path": "artifacts/regularization_study/posttest_swin_t_ls_005/validation_predictions.csv",
+      "sha256": "3f0d3c15cda9f2633c5bdbe0888bcfd9238fac1676d38d5182262061619f295d"
+    },
+    {
+      "model": "posttest_swin_t_ls_005",
+      "partition": "test",
+      "path": "artifacts/regularization_study/posttest_swin_t_ls_005/evaluation_test/predictions.csv",
+      "sha256": "e19bbf565a1a733a33508ba134ddb0a21f5f19e2f8f9c64c8e661ab66f93436e"
+    },
+    {
+      "model": "posttest_swin_t_wd_1e_2",
+      "partition": "validation",
+      "path": "artifacts/regularization_study/posttest_swin_t_wd_1e_2/validation_predictions.csv",
+      "sha256": "a1469a5438e1e0108722518c7d7a5a99c459e92c940474dc58e93ed5353e75c4"
+    },
+    {
+      "model": "posttest_swin_t_wd_1e_2",
+      "partition": "test",
+      "path": "artifacts/regularization_study/posttest_swin_t_wd_1e_2/evaluation_test/predictions.csv",
+      "sha256": "5944111d140d382f0231c591536248508400d7e4cc8beb6d3858253df89d84fc"
+    },
+    {
+      "model": "dummy",
+      "partition": "validation",
+      "path": "artifacts/baseline/dummy/validation_predictions.csv",
+      "sha256": "a585e36d1220b96a3b18abe4185cb438046c5ff601509d4fe6d855bf900f1cf9"
+    },
+    {
+      "model": "dummy",
+      "partition": "test",
+      "path": "artifacts/baseline/dummy/test_predictions.csv",
+      "sha256": "6f1e5396e185162e779965e822c8cf2ba95d95d4fa875fb6be5c7e4e94572239"
+    },
+    {
+      "model": "hog_lbp_hsv_svm",
+      "partition": "validation",
+      "path": "artifacts/baseline/hog_lbp_hsv_svm/validation_predictions.csv",
+      "sha256": "cce9a94600801a4fa92ca6583ac6b67f21b8c8214db1262d460ee14863beabb5"
+    },
+    {
+      "model": "hog_lbp_hsv_svm",
+      "partition": "test",
+      "path": "artifacts/baseline/hog_lbp_hsv_svm/test_predictions.csv",
+      "sha256": "3f337490c1168105d0eb9ce6e118280fcb438c823f5f143b76744137d9bec3e6"
+    }
+  ],
+  "training_histories": {
+    "architecture_baseline/cnn_scratch": {
+      "path": "artifacts/neural/architecture_baseline/cnn_scratch/seed_42/20261202_182740/history.json",
+      "sha256": "e81a131412a06336eacb87b42f0cc2c4a574726e8b82ab9a8548fe9ca7a72ea6",
+      "best_epoch": 28
+    },
+    "architecture_baseline/swin_t": {
+      "path": "artifacts/neural/architecture_baseline/swin_t/seed_42/20261202_183837/history.json",
+      "sha256": "a619180a0326d903001177bf49c41647ebf54b6c0f8a19f8f0e27e84ffd24635",
+      "best_epoch": 5
+    },
+    "efficientnet_b0_lr_3e_4": {
+      "path": "artifacts/neural/efficientnet_b0_lr_3e_4/efficientnet_b0/seed_42/20261202_190147/history.json",
+      "sha256": "0abc05aebc0a9e9770de7a313e46122c576a65f3775cd7d7fecdbca41d14c619",
+      "best_epoch": 15
+    },
+    "resnet18_aug_on": {
+      "path": "artifacts/neural/resnet18_aug_on/resnet18/seed_42/20261202_182353/history.json",
+      "sha256": "1ac24a9eb5dd5b60bc0441e7916952921be205371e6aae5f8bf499444a5f4e30",
+      "best_epoch": 15
+    },
+    "posttest_efficientnet_b0_ls_005": {
+      "path": "artifacts/regularization_study/posttest_efficientnet_b0_ls_005/history.json",
+      "sha256": "6c0cd9c42c208f9fc056eb12aab333d28332077a498c4927ed392ca9e2c79466",
+      "best_epoch": 6
+    },
+    "posttest_efficientnet_b0_wd_1e_2": {
+      "path": "artifacts/regularization_study/posttest_efficientnet_b0_wd_1e_2/history.json",
+      "sha256": "6e64846c960676d126bf859f11f871b012dcbde02242ad59393063999fca12d9",
+      "best_epoch": 15
+    },
+    "posttest_swin_t_ls_005": {
+      "path": "artifacts/regularization_study/posttest_swin_t_ls_005/history.json",
+      "sha256": "d68bfcb5c1764658f80474b89e791753e7348a4b5fd664ed59a31f5edf046d0e",
+      "best_epoch": 3
+    },
+    "posttest_swin_t_wd_1e_2": {
+      "path": "artifacts/regularization_study/posttest_swin_t_wd_1e_2/history.json",
+      "sha256": "3258c56434504e2f5bd62c82fc8388c6b4a8eebe0c736d04412149a0eca7d0b5",
+      "best_epoch": 14
+    }
+  }
+}

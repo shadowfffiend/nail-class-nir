@@ -39,9 +39,9 @@
 | clubbing | 182 | 107,7 | 43,9 | 0,00 | 114,5 |
 | pitting | 153 | 107,1 | 47,9 | 0,74 | 109,6 |
 
-В случайной выборке train у нескольких JPEG `Healthy_Nail` заметны зернистость, смещённые наложения и резкие границы между фрагментами кадра. У других классов тоже видны чёрные поля, повороты и наложения. Галерея вариантов показывает, как один и тот же `source_id` выглядит в разных JPEG. Примеры выбраны случайно с seed 42, по три источника на класс в каждом разбиении. Пути полных файлов сохранены в CSV. [Train](../artifacts/analysis_2026-12-09/eda/examples_train.png), [validation](../artifacts/analysis_2026-12-09/eda/examples_validation.png), [test](../artifacts/analysis_2026-12-09/eda/examples_test.png), [варианты train](../artifacts/analysis_2026-12-09/eda/examples_train_variants.png), [распределения показателей](../artifacts/analysis_2026-12-09/eda/quality_by_class.png).
+В случайной выборке train у нескольких JPEG `Healthy_Nail` заметны зернистость, смещённые наложения и резкие границы между фрагментами кадра. У других классов тоже видны чёрные поля, повороты и наложения. Галерея вариантов показывает, как один и тот же `source_id` выглядит в разных JPEG. Примеры выбраны случайно с seed 42, по три источника на класс в каждом разбиении. Пути полных файлов сохранены в CSV. [Train](figures/data_error_analysis/eda/examples_train.png), [validation](figures/data_error_analysis/eda/examples_validation.png), [test](figures/data_error_analysis/eda/examples_test.png), [варианты train](figures/data_error_analysis/eda/examples_train_variants.png), [распределения показателей](figures/data_error_analysis/eda/quality_by_class.png).
 
-Для диагностики обучено дерево глубины 1 с весами классов `balanced` на четырёх показателях, по одной строке на источник train. Оно выбрало правило `laplacian_variance > 1576.48` для `Healthy_Nail`. На train классифицированы верно 120/120 снимков `Healthy_Nail` и 815/815 остальных. На validation — 26/26 и 175/175, balanced accuracy 1,0000. Оценка правила ограничена validation. Все 13 нейросетей распознали 26/26 снимков `Healthy_Nail` на validation, а все восемь нейросетей с сохранёнными результатами test — 26/26 на test. На test SVM распознал 16/26, Dummy — 0/26. Совместное наблюдение обосновывает гипотезу о побочном сигнале. Для проверки его роли у нейросетей потребовались бы контролируемые преобразования изображений или независимый датасет с однородным оформлением. [Правило и матрицы ошибок](../artifacts/analysis_2026-12-09/eda/quality_diagnostic.json).
+Для диагностики обучено дерево глубины 1 с весами классов `balanced` на четырёх показателях, по одной строке на источник train. Оно выбрало правило `laplacian_variance > 1576.48` для `Healthy_Nail`. На train классифицированы верно 120/120 снимков `Healthy_Nail` и 815/815 остальных. На validation — 26/26 и 175/175, balanced accuracy 1,0000. Оценка правила ограничена validation. Все 13 нейросетей распознали 26/26 снимков `Healthy_Nail` на validation, а все восемь нейросетей с сохранёнными результатами test — 26/26 на test. На test SVM распознал 16/26, Dummy — 0/26. Совместное наблюдение обосновывает гипотезу о побочном сигнале. Для проверки его роли у нейросетей потребовались бы контролируемые преобразования изображений или независимый датасет с однородным оформлением. [Правило и матрицы ошибок](figures/data_error_analysis/eda/quality_diagnostic.json).
 
 ## Разбор общих ошибок
 
@@ -58,7 +58,7 @@
 
 Две ошибки повторились у обеих исходных моделей и у всех четырёх вариантов регуляризации на повторном test. Это `screen-shot-2021-11-22-at-5-07-23-pm_png` (`blue_finger` → `clubbing`) и `screen-shot-2021-11-22-at-8-39-44-am_png` (`clubbing` → `blue_finger`). У двух моделей с увеличенным `weight_decay` по семь ошибок, три общих с одинаковыми ответами и по четыре ошибки, уникальных для каждой из этой пары.
 
-Галереи и полные таблицы сохранены по этапам. [Первый validation](../artifacts/analysis_2026-12-09/first_stage/validation/), [первый test](../artifacts/analysis_2026-12-09/first_stage/test/), [validation регуляризации](../artifacts/analysis_2026-12-09/posttest/validation/), [повторный test](../artifacts/analysis_2026-12-09/posttest/test/).
+Галереи и полные таблицы сохранены по этапам. [Первый validation](figures/data_error_analysis/first_stage/validation/), [первый test](figures/data_error_analysis/first_stage/test/), [validation регуляризации](figures/data_error_analysis/posttest/validation/), [повторный test](figures/data_error_analysis/posttest/test/).
 
 ## Bootstrap для macro-F1
 
@@ -85,7 +85,7 @@
 | EfficientNet-B0 − CNN scratch | +0,2694 | [+0,2048 … +0,3340] |
 | EfficientNet-B0 − SVM | +0,5261 | [+0,4627 … +0,5906] |
 
-Первоначальный выбор по validation сохраняется. Разброс парных оценок между тремя сильными предобученными моделями сопоставим с наблюдаемыми разностями. У EfficientNet-B0 ошибки на пяти снимках совпадают со Swin-T и на пяти с ResNet18. Полные интервалы на validation рассчитаны для девяти нейросетевых прогонов первого этапа и двух классических моделей. [Интервалы validation](../artifacts/analysis_2026-12-09/first_stage/validation/macro_f1.csv), [пары test](../artifacts/analysis_2026-12-09/first_stage/test/paired_comparisons.csv).
+Первоначальный выбор по validation сохраняется. Разброс парных оценок между тремя сильными предобученными моделями сопоставим с наблюдаемыми разностями. У EfficientNet-B0 ошибки на пяти снимках совпадают со Swin-T и на пяти с ResNet18. Полные интервалы на validation рассчитаны для девяти нейросетевых прогонов первого этапа и двух классических моделей. [Интервалы validation](figures/data_error_analysis/first_stage/validation/macro_f1.csv), [пары test](figures/data_error_analysis/first_stage/test/paired_comparisons.csv).
 
 ### Повторный test после опытов регуляризации
 
@@ -96,11 +96,11 @@
 | Swin-T, WD 1e-2 | 0,9663 | [0,9412 … 0,9902] | +0,0229 | [+0,0001 … +0,0480] |
 | Swin-T, LS 0,05 | 0,9284 | [0,8939 … 0,9613] | −0,0150 | [−0,0525 … +0,0225] |
 
-У Swin-T с WD 1e-2 нижняя граница интервала едва выше нуля. Это наблюдение получено при повторном использовании того же test и входит в серию сравнений. На validation прирост Swin-T с WD 1e-2 равен +0,0094 с интервалом [−0,0206 … +0,0395]. У EfficientNet-B0 с WD 1e-2 наблюдаемый macro-F1 ниже исходного на validation на 0,0101 и выше на повторном test на 0,0146. Результаты регуляризации описывают этот benchmark. Проверка переноса улучшения потребовала бы новой выборки. [Пары validation](../artifacts/analysis_2026-12-09/posttest/validation/paired_comparisons.csv), [пары повторного test](../artifacts/analysis_2026-12-09/posttest/test/paired_comparisons.csv).
+У Swin-T с WD 1e-2 нижняя граница интервала едва выше нуля. Это наблюдение получено при повторном использовании того же test и входит в серию сравнений. На validation прирост Swin-T с WD 1e-2 равен +0,0094 с интервалом [−0,0206 … +0,0395]. У EfficientNet-B0 с WD 1e-2 наблюдаемый macro-F1 ниже исходного на validation на 0,0101 и выше на повторном test на 0,0146. Результаты регуляризации описывают этот benchmark. Проверка переноса улучшения потребовала бы новой выборки. [Пары validation](figures/data_error_analysis/posttest/validation/paired_comparisons.csv), [пары повторного test](figures/data_error_analysis/posttest/test/paired_comparisons.csv).
 
 ## Кривые обучения и воспроизведение
 
-Графики содержат train loss, validation loss и validation macro-F1 для четырёх выбранных моделей первого этапа и четырёх запусков регуляризации. Пунктир показывает эпоху сохранённого checkpoint. В опытах с label smoothing train loss рассчитан со сглаживанием, validation loss — с обычной cross-entropy, поэтому численные значения двух кривых соответствуют разным функциям потерь. [Графики первого этапа](../artifacts/analysis_2026-12-09/first_stage/training_curves.png), [графики регуляризации](../artifacts/analysis_2026-12-09/posttest/training_curves.png).
+Графики содержат train loss, validation loss и validation macro-F1 для четырёх выбранных моделей первого этапа и четырёх запусков регуляризации. Пунктир показывает эпоху сохранённого checkpoint. В опытах с label smoothing train loss рассчитан со сглаживанием, validation loss — с обычной cross-entropy, поэтому численные значения двух кривых соответствуют разным функциям потерь. [Графики первого этапа](figures/data_error_analysis/first_stage/training_curves.png), [графики регуляризации](figures/data_error_analysis/posttest/training_curves.png).
 
 Запуск из корня проекта в локальном окружении с доступной Windows-выгрузкой и исходными JPEG.
 
@@ -109,4 +109,4 @@ MPLCONFIGDIR=/tmp/nail-nir-mpl OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
   .venv/bin/python -m nail_nir.analysis --seed 42 --bootstrap-repeats 10000
 ```
 
-Команда сохраняет показатели JPEG, агрегаты по источникам, идентификаторы случайных примеров, прогнозы, интервалы и изображения в `artifacts/analysis_2026-12-09/`. Файл `summary.json` содержит SHA-256 манифеста, разбиения и входных файлов экспериментов. [Метаданные запуска](../artifacts/analysis_2026-12-09/summary.json), [карта сохранённых экспериментов](experiment_inventory.md).
+Команда сохраняет показатели JPEG, агрегаты по источникам, идентификаторы случайных примеров, прогнозы, интервалы и изображения в `artifacts/analysis_2026-12-09/`. Файл `summary.json` содержит SHA-256 манифеста, разбиения и входных файлов экспериментов. [Метаданные запуска](figures/data_error_analysis/summary.json), [карта сохранённых экспериментов](experiment_inventory.md).
